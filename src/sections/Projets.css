@@ -1,0 +1,58 @@
+.projets h2 {
+  font-size: clamp(2rem, 5vw, 3rem);
+  margin-bottom: 2rem;
+}
+
+.projet {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+  align-items: center;
+  margin-bottom: 4rem;
+}
+
+.projet:nth-of-type(even) .projet-visuel {
+  order: 2;
+}
+
+.projet-visuel {
+  min-height: 260px;
+  display: grid;
+  place-items: center;
+  padding: 1.5rem;
+  background: var(--terracotta-fonce);
+  color: var(--creme);
+  font-size: 1.8rem;
+}
+
+.projet:nth-of-type(3n + 2) .projet-visuel {
+  background: var(--brun);
+}
+
+.projet:nth-of-type(3n) .projet-visuel {
+  background: var(--caramel);
+  color: var(--brun);
+}
+
+.projet-visuel img {
+  max-width: 100%;
+}
+
+.projet p {
+  margin-bottom: 0.8rem;
+}
+
+.projet a {
+  color: var(--terracotta-fonce);
+  font-weight: 700;
+}
+
+@media (max-width: 800px) {
+  .projet {
+    grid-template-columns: 1fr;
+  }
+
+  .projet:nth-of-type(even) .projet-visuel {
+    order: 0;
+  }
+}

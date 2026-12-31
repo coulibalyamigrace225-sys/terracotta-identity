@@ -1,0 +1,31 @@
+.a-propos {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 3rem;
+  align-content: center;
+}
+
+.a-propos h2 {
+  font-size: clamp(2rem, 5vw, 3rem);
+  color: var(--terracotta-fonce);
+}
+
+.a-propos-texte {
+  max-width: 60ch;
+}
+
+.a-propos-texte p {
+  margin-bottom: 1.2rem;
+}
+
+.a-propos-texte .intro {
+  font-family: var(--police-titre);
+  font-size: 1.5rem;
+}
+
+@media (max-width: 800px) {
+  .a-propos {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+}

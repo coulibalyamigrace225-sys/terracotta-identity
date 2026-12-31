@@ -1,0 +1,59 @@
+.navigation {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 2rem;
+  background: var(--creme);
+  border-bottom: 1px solid var(--caramel);
+}
+
+.navigation a {
+  color: var(--brun);
+  text-decoration: none;
+}
+
+.navigation a:hover {
+  color: var(--terracotta-fonce);
+}
+
+.logo {
+  font-family: var(--police-titre);
+  font-size: 1.3rem;
+  font-weight: 700;
+}
+
+.liens {
+  display: flex;
+  gap: 1.5rem;
+  list-style: none;
+}
+
+.bouton-menu {
+  display: none;
+  padding: 0.5rem 1rem;
+  border: none;
+  background: var(--terracotta-fonce);
+  color: var(--creme);
+  font-family: var(--police-texte);
+}
+
+@media (max-width: 800px) {
+  .bouton-menu {
+    display: block;
+  }
+
+  .liens {
+    display: none;
+    width: 100%;
+    flex-direction: column;
+    padding-top: 1rem;
+  }
+
+  .liens.ouvert {
+    display: flex;
+  }
+}

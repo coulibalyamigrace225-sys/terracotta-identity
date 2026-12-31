@@ -1,0 +1,31 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--creme);
+  color: var(--brun);
+  font-family: var(--police-texte);
+  line-height: 1.6;
+}
+
+h1, h2, h3 {
+  font-family: var(--police-titre);
+  line-height: 1.2;
+}
+
+h1 {
+  color: var(--terracotta);
+  font-size: clamp(2.5rem, 8vw, 5rem);
+}
+section {
+  min-height: 80vh;
+  padding: 3rem 2rem;
+  scroll-margin-top: 4rem;
+}

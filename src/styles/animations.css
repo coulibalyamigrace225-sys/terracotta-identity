@@ -1,0 +1,77 @@
+/* Thème et navigation */
+body, .navigation, section { transition: background-color .5s, color .5s; }
+[data-theme='sombre'] body, [data-theme='sombre'] .navigation { background: #1f1613; color: #F7F0E7; }
+[data-theme='sombre'] .navigation a, [data-theme='sombre'] .projet a { color: #F7F0E7; }
+[data-theme='sombre'] :is(.a-propos h2, .parcours h3) { color: #D9A477; }
+[data-theme='sombre'] .cuisine { background: #2d1e18; }
+[data-theme='sombre'] .contact { background: #7d3d2b; }
+.theme { border: 1px solid #D9A477; border-radius: 50%; width: 2.4rem; height: 2.4rem; background: none; color: inherit; font-size: 1.2rem; cursor: pointer; }
+.liens a { background: linear-gradient(#C66B4E, #C66B4E) left bottom / 0 2px no-repeat; transition: background-size .3s, color .3s; }
+.liens a:hover, .liens a.actif { background-size: 100% 2px; }
+
+/* Accueil */
+.lettre { display: inline-block; transition: transform .25s, color .25s; }
+.lettre:hover { transform: translateY(-14px) rotate(-8deg) scale(1.2); color: #D9A477; }
+.accueil-photo { position: relative; translate: 0 calc(var(--defil, 0) * .08px); }
+.badge { position: absolute; top: -40px; right: -10px; width: 120px; background: #49332B; border-radius: 50%; }
+.badge text { fill: #F7F0E7; font-size: 10px; letter-spacing: 1px; }
+.puce { position: absolute; padding: .4rem 1rem; border-radius: 2rem; background: #F7F0E7; color: #49332B; box-shadow: 0 8px 20px #0004; font-weight: 700; }
+.puce-0 { left: -20px; top: 18%; } .puce-1 { right: -10px; top: 55%; } .puce-2 { left: 8%; bottom: 8%; }
+.bande { overflow: hidden; white-space: nowrap; background: #49332B; color: #D9A477; padding: 1rem 0; font: 1.8rem var(--police-titre); }
+.bande div { display: inline-block; }
+
+/* Logos, compétences, frise, mosaïque */
+.categorie li { display: flex; align-items: center; gap: .5rem; transition: scale .25s; }
+.categorie li:hover { scale: 1.15; }
+.categorie img { width: 2rem; height: 2rem; background: #F7F0E7; border-radius: .4rem; padding: 3px; }
+.competences { background-image: radial-gradient(#C66B4E55 2px, transparent 2px); background-size: 40px 40px; }
+.parcours ul { position: relative; padding-left: 1.5rem; }
+.parcours ul::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; background: #C66B4E; transform-origin: top; }
+.cuisine .mosaique { grid-template-columns: 2fr 1fr 1fr; grid-auto-rows: 270px; }
+.cuisine .plat:nth-child(1) { grid-row: span 2; }
+.cuisine .plat:nth-child(2) { grid-column: span 2; }
+.cuisine .plat img { flex: 1; height: 0; min-height: 0; transition: scale .4s; }
+.cuisine .plat { overflow: hidden; }
+.cuisine .plat:hover img { scale: 1.07; }
+@media (max-width: 800px) {
+  .cuisine .mosaique { grid-template-columns: 1fr 1fr; grid-auto-rows: 230px; }
+  .cuisine .plat:nth-child(1) { grid-row: auto; grid-column: span 2; }
+  .cuisine .plat:nth-child(2) { grid-column: auto; }
+  .cuisine .plat:nth-child(4) { grid-column: span 2; }
+}
+.intro { display: none; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .intro { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; overflow: hidden; background: #2b1b15; color: #D9A477; animation: partir .6s 2.1s forwards; }
+  .intro i { position: absolute; font-style: normal; animation: scintiller 1.4s infinite both; }
+  .intro strong { font: 700 clamp(3rem, 14vw, 9rem) var(--police-titre); color: #F7F0E7; text-shadow: 0 0 30px #D9A477; white-space: nowrap; animation: lueur 1.6s .2s both; }
+  .accueil .lettre { animation: tomber .6s both, flotter 3s ease-in-out infinite; }
+  .accueil-photo > img, .accueil-photo > p { animation: devoiler 1.2s 2.3s both; }
+  .puce { animation: flotter 3s ease-in-out infinite; }
+  .puce-1 { animation-delay: .8s; } .puce-2 { animation-delay: 1.6s; }
+  .badge { animation: tourner 10s linear infinite; }
+  .bande div { animation: defiler 15s linear infinite; }
+  .competences { animation: derive 8s linear infinite; }
+  .categorie img { animation: flotter 3s ease-in-out infinite; }
+  .reveler { opacity: 0; translate: 0 50px; transition: opacity .7s var(--retard), translate .7s var(--retard), transform .3s; }
+  .reveler.visible { opacity: 1; translate: 0; }
+  h2 .mot { display: inline-block; opacity: 0; translate: 0 30px; transition: opacity .5s, translate .5s; }
+  h2.visible .mot { opacity: 1; translate: 0; }
+  .parcours ul::before { scale: 1 0; transition: scale 1.5s; }
+  .parcours ul.visible::before { scale: 1 1; }
+  .projet:hover { transform: translateY(-8px); }
+  .projet-visuel { transition: scale .3s, box-shadow .3s; }
+  .projet-visuel:hover { scale: 1.03; box-shadow: 0 20px 40px #0004; }
+  .contact-liens a:hover { rotate: -3deg; }
+  .visionneuse[open] { animation: ouvrirPhoto .35s; }
+}
+@keyframes partir { to { opacity: 0; visibility: hidden; } }
+@keyframes scintiller { 0%, 100% { opacity: 0; scale: .4; } 50% { opacity: 1; scale: 1.4; translate: 0 -20px; } }
+@keyframes lueur { from { opacity: 0; letter-spacing: .4em; filter: blur(8px); } }
+@keyframes tomber { from { opacity: 0; translate: 0 -60px; rotate: 30deg; } }
+@keyframes flotter { 50% { translate: 0 -7px; } }
+@keyframes devoiler { from { clip-path: circle(0); } to { clip-path: circle(100%); } }
+@keyframes tourner { to { rotate: 360deg; } }
+@keyframes defiler { to { translate: -100% 0; } }
+@keyframes derive { to { background-position: 40px 40px; } }
+@keyframes ouvrirPhoto { from { opacity: 0; scale: .7; } }

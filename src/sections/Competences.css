@@ -1,0 +1,26 @@
+.competences h2 {
+  font-size: clamp(2rem, 5vw, 3rem);
+  margin-bottom: 2rem;
+}
+
+.categorie {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 1rem;
+  padding: 1.5rem 0;
+  border-top: 1px solid var(--caramel);
+}
+
+.categorie ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 2rem;
+  list-style: none;
+  font-size: 1.2rem;
+}
+
+@media (max-width: 800px) {
+  .categorie {
+    grid-template-columns: 1fr;
+  }
+}

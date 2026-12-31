@@ -1,0 +1,32 @@
+.contact {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 1.5rem;
+  text-align: center;
+  background: var(--terracotta-fonce);
+  color: var(--creme);
+}
+
+.contact h2 { font-size: clamp(2rem, 6vw, 4rem); }
+.contact a { color: var(--creme); }
+
+.email {
+  font-family: var(--police-titre);
+  font-size: clamp(1rem, 4vw, 1.8rem);
+  overflow-wrap: anywhere;
+}
+
+.contact-liens {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem;
+}
+
+.contact-liens a {
+  padding: 0.7rem 1.3rem;
+  border: 2px solid var(--creme);
+  text-decoration: none;
+}
