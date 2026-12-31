@@ -1,65 +1,70 @@
-.projets h2 {
-  font-size: clamp(2rem, 5vw, 3rem);
-  margin-bottom: 2rem;
-}
+.projets { overflow: hidden; text-align: center; }
+.projets h2 { font-size: clamp(2rem, 5vw, 3rem); }
 
-.projet {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 2rem;
-  align-items: center;
-  margin-bottom: 4rem;
+.c3d-scene {
+  position: relative;
+  height: 420px;
+  perspective: 1200px;
+  transform-style: preserve-3d;
+  touch-action: pan-y;
+  user-select: none;
 }
-
-.projet:nth-of-type(even) .projet-visuel {
-  order: 2;
+.c3d-scene::after {
+  content: '';
+  position: absolute;
+  left: 10%; right: 10%; bottom: 5px; height: 70px;
+  border-radius: 50%;
+  border: 2px solid var(--caramel);
+  box-shadow: 0 0 40px #C66B4E66, inset 0 0 30px #C66B4E44;
+  transform: translateZ(-500px);
+  pointer-events: none;
 }
-
-.projet-visuel {
-  min-height: 260px;
-  display: grid;
-  place-items: center;
-  padding: 1.5rem;
-  background: var(--terracotta-fonce);
-  color: var(--creme);
-  font-size: 1.8rem;
+.c3d-carte {
+  position: absolute;
+  top: 50%; left: 50%;
+  width: min(360px, 68vw);
+  padding: 0; border: 0; background: none; cursor: pointer;
 }
-
-.projet:nth-of-type(3n + 2) .projet-visuel {
-  background: var(--brun);
-}
-
-.projet:nth-of-type(3n) .projet-visuel {
-  background: var(--caramel);
+.c3d-face {
+  display: block;
+  overflow: hidden;
+  padding: 10px;
+  border-radius: 1.2rem;
+  background: var(--creme);
   color: var(--brun);
+  box-shadow: 0 20px 40px #0005;
+  transition: translate .35s, scale .35s, box-shadow .35s;
 }
-
-.projet-visuel img {
-  max-width: 100%;
+.devant .c3d-face { box-shadow: 0 25px 60px #C66B4E99; }
+@media (hover: hover) {
+  .c3d-carte:hover .c3d-face { translate: 0 -12px; scale: 1.05; }
 }
-
-.projet p {
-  margin-bottom: 0.8rem;
+.c3d-face img, .c3d-vide { display: flex; width: 100%; height: 240px; border-radius: .7rem; }
+.c3d-face img { object-fit: cover; object-position: top; }
+.c3d-vide {
+  align-items: center; justify-content: center;
+  background: linear-gradient(135deg, var(--terracotta-fonce), var(--brun));
+  color: var(--creme);
+  font: 700 1.8rem var(--police-titre);
 }
+.c3d-nom { display: block; padding-top: 8px; font: 700 1.2rem var(--police-titre); }
 
-.projet a {
-  color: var(--terracotta-fonce);
-  font-weight: 700;
+.c3d-commandes { display: flex; justify-content: center; align-items: center; gap: .6rem; margin: 1rem 0; }
+.c3d-commandes button {
+  width: 2.6rem; height: 2.6rem;
+  border: 1px solid var(--caramel); border-radius: 50%;
+  background: none; color: inherit; cursor: pointer;
+  transition: background .3s, width .3s;
 }
+.c3d-commandes button:hover { background: #C66B4E33; }
+.c3d-commandes .point { width: .7rem; height: .7rem; padding: 0; background: var(--caramel); border: 0; border-radius: 1rem; }
+.c3d-commandes .point.actif { width: 1.8rem; background: var(--terracotta); }
 
-@media (max-width: 800px) {
-  .projet {
-    grid-template-columns: 1fr;
-  }
-
-  .projet:nth-of-type(even) .projet-visuel {
-    order: 0;
-  }
-}
-.projet-visuel img {
-  width: 100%;
-  height: 280px;
-  object-fit: cover;
-  object-position: top;
-  border-radius: 0.5rem;
+.c3d-fiche { max-width: 36rem; margin: 0 auto; min-height: 17rem; animation: c3dFiche .6s ease-out; }
+.c3d-fiche p { margin-bottom: .6rem; }
+.c3d-lien { display: inline-block; padding: .7rem 1.4rem; border-radius: 2rem; background: var(--terracotta-fonce); color: #fff; text-decoration: none; }
+@keyframes c3dFiche { from { opacity: 0; translate: 0 20px; } }
+@media (prefers-reduced-motion: reduce) { .c3d-fiche { animation: none; } }
+.c3d-face img[src*='mimi-restau'] {
+  object-position: left top;
 }

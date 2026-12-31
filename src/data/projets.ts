@@ -15,7 +15,7 @@ export const projets: Projet[] = [
     description: 'Un site consacré à la restauration.',
     technos: 'HTML, CSS, JavaScript',
     lien: 'https://restauration-kohl.vercel.app',
-    capture: '',
+     capture: '/images/projets/mimi-restau.png',
   },
   {
     nom: 'E-COUTURE',
