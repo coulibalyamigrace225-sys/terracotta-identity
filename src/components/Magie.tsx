@@ -4,8 +4,7 @@ import { createPortal } from 'react-dom'
 const calme = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches
 const lire = (s: () => Storage, cle: string) => { try { return s().getItem(cle) } catch { return null } }
 const noter = (s: () => Storage, cle: string, v: string) => { try { s().setItem(cle, v) } catch { /* stockage bloqué */ } }
-const logos: Record<string, string> = { HTML: 'html5', CSS: 'css3', JavaScript: 'javascript', TypeScript: 'typescript', React: 'react', PHP: 'php', Python: 'python', MySQL: 'mysql', Android: 'android', Kotlin: 'kotlin', Flutter: 'flutter' }
-
+const logos: Record<string, string> = { HTML: 'html5', CSS: 'css3', JavaScript: 'javascript', TypeScript: 'typescript', React: 'react', PHP: 'php', Python: 'python', MySQL: 'mysql', Android: 'android', Kotlin: 'kotlin', Flutter: 'flutter', Tailwind: 'tailwindcss', Angular: 'angular', Ionic: 'ionic', Figma: 'figma', Git: 'git', GitHub: 'github', VS: 'vscode', Vite: 'vitejs', Vercel: 'vercel' }
 export default function Magie() {
    const [intro, setIntro] = useState(() => !calme())
   const [sombre, setSombre] = useState(() => lire(() => localStorage, 'theme') === 'sombre')

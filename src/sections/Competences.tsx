@@ -2,10 +2,13 @@ import './Competences.css'
 
 const categories = [
   { nom: 'Front-End', liste: ['HTML', 'CSS', 'JavaScript', 'TypeScript', 'React'] },
-  { nom: 'Back-End', liste: ['PHP', 'Python'] },
+  { nom: 'Frameworks et UI', liste: ['Tailwind CSS', 'Mantine', 'Angular (en apprentissage)', 'Ionic (en apprentissage)'] },
+  { nom: 'Back-End', liste: ['PHP', 'Python (en apprentissage)'] },
   { nom: 'Bases de données', liste: ['MySQL'] },
   { nom: 'Mobile', liste: ['Android', 'Kotlin', 'Flutter'] },
-  { nom: 'Design', liste: ['Création de sites web', "Design d'interfaces"] },
+  { nom: 'Design', liste: ['Figma', "Design d'interfaces", 'Création de sites web'] },
+  { nom: 'Outils', liste: ['Android Studio', 'Git', 'GitHub', 'VS Code', 'Vite', 'Vercel'] },
+  { nom: "Outils d'IA", liste: ['Claude', 'Gemini', 'ChatGPT'] },
 ]
 
 function Competences() {
