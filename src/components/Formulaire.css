@@ -1,11 +1,30 @@
-.formulaire { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; width: min(100%, 36rem); }
+.formulaire {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;
+  width: min(100%, 36rem); padding: 2rem;
+  background: #F7F0E7; border-radius: 2rem 0.5rem 2rem 0.5rem;
+  box-shadow: 0 25px 50px rgba(0, 0, 0, 0.3); text-align: left;
+}
+.formulaire::before {
+  content: '💌 Écrivez-moi un petit mot';
+  grid-column: 1 / -1; text-align: center;
+  font: 700 1.5rem var(--police-titre); color: #A8533A;
+}
 .formulaire input, .formulaire textarea {
-  padding: 0.8rem; border: none; border-radius: 0.5rem;
-  background: #F7F0E7; color: #49332B; font: inherit;
+  min-width: 0; padding: 0.9rem 1rem; font: inherit; color: #49332B;
+  background: #fff; border: 2px solid #D9A477; border-radius: 1rem;
+  outline: none; transition: border-color .3s, box-shadow .3s, translate .3s;
+}
+.formulaire input:focus, .formulaire textarea:focus {
+  border-color: #C66B4E; box-shadow: 0 0 0 4px #C66B4E40; translate: 0 -3px;
 }
 .formulaire [type='email'], .formulaire textarea, .formulaire button, .formulaire p { grid-column: 1 / -1; }
+.formulaire textarea { resize: vertical; }
 .formulaire button {
-  padding: 0.8rem; border: none; border-radius: 0.5rem;
-  background: #49332B; color: #F7F0E7; font: inherit; cursor: pointer;
+  padding: 1rem; border: none; border-radius: 2rem; cursor: pointer;
+  font: 700 1.1rem var(--police-texte); color: #fff;
+  background: linear-gradient(90deg, #A8533A, #49332B, #A8533A) 0 / 200%;
+  transition: background-position .5s, scale .3s;
 }
-@media (max-width: 500px) { .formulaire { grid-template-columns: 1fr; } }
+.formulaire button:hover { background-position: 100%; scale: 1.03; }
+.formulaire p { color: #49332B; text-align: center; }
+@media (max-width: 500px) { .formulaire { grid-template-columns: 1fr; padding: 1.2rem; } }
