@@ -1,31 +1,38 @@
 .a-propos {
   display: grid;
-  grid-template-columns: 1fr 2fr;
-  gap: 3rem;
+  grid-template-columns: minmax(0, 340px) minmax(0, 60ch);
+  grid-template-areas:
+    "titre ."
+    "photo texte";
+  gap: 1.5rem 4rem;
+  justify-content: center;
   align-content: center;
+  align-items: center;
 }
 
 .a-propos h2 {
-  font-size: clamp(2rem, 5vw, 3rem);
+  grid-area: titre;
+  font-size: clamp(2rem, 4vw, 2.8rem);
   color: var(--terracotta-fonce);
 }
 
-.a-propos-texte {
-  max-width: 60ch;
+.a-propos-photo {
+  grid-area: photo;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  border-radius: 10rem 10rem 1rem 1rem;
 }
 
-.a-propos-texte p {
-  margin-bottom: 1.2rem;
-}
-
-.a-propos-texte .intro {
-  font-family: var(--police-titre);
-  font-size: 1.5rem;
-}
+.a-propos-texte { grid-area: texte; }
+.a-propos-texte p { margin-bottom: 0.9rem; }
+.a-propos-texte p:last-child { margin-bottom: 0; }
+.a-propos-texte .intro-texte { font-family: var(--police-titre); font-size: 1.35rem; }
 
 @media (max-width: 800px) {
   .a-propos {
-    grid-template-columns: 1fr;
-    gap: 1.5rem;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "titre" "photo" "texte";
   }
+  .a-propos-photo { max-width: 320px; justify-self: center; }
 }
