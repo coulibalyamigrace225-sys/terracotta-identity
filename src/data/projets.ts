@@ -22,6 +22,8 @@ export const projets: Projet[] = [
     contexte: 'Stage chez Afrique Informatique Bureautique (AiB)',
     description: "Suivi des clients, des commandes et des délais d'un atelier de couture.",
     role: "Principalement la création et l'intégration des interfaces, validées par mon maître de stage.",
+    technos:'React, Mantine',
+    capture: '/images/projets/e-couture.png',
   },
   {
     nom: 'FK MILITANT',
@@ -29,6 +31,7 @@ export const projets: Projet[] = [
     description: 'Application web de gestion des militants et des points focaux.',
     role: 'Principalement les interfaces : connexion, points focaux, militants, déconnexion.',
     technos: 'PHP, MySQL',
+    capture: '/images/projets/fk-militant.png',
   },
     {
     nom: 'EDUCONNECT',
@@ -36,6 +39,7 @@ export const projets: Projet[] = [
     description: "Une plateforme dans le domaine de l'éducation.",
     role: 'Front-end : réalisation des interfaces et des pages web.',
     technos: 'React, Mantine',
+    capture: '/images/projets/educonnect.svg',
   },
    {
     nom: 'TEXORIA',
@@ -43,5 +47,6 @@ export const projets: Projet[] = [
     description: 'Application Android qui numérise le cahier de texte pour suivre les activités pédagogiques.',
     role: "Réalisation des écrans de l'application.",
     technos: 'Kotlin',
+    capture: '/images/projets/texoria.png',
   },
 ]

@@ -1,3 +1,4 @@
+import Formulaire from '../components/Formulaire.tsx'
 import './Contact.css'
 
 // Mets true quand ton CV sera dans public/cv/
@@ -8,7 +9,7 @@ function Contact() {
     <section id="contact" className="contact">
       <h2>Travaillons ensemble</h2>
       <p>Un projet, un stage ou simplement une question ? Écrivez-moi.</p>
-
+       <Formulaire />
       <a
          className="email"
          href="https://mail.google.com/mail/?view=cm&fs=1&to=coulibalyamigrace225@gmail.com"

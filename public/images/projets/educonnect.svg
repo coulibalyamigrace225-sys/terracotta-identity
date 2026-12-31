@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400">
+  <rect width="600" height="400" fill="#49332B"/>
+  <circle cx="520" cy="60" r="130" fill="#C66B4E"/>
+  <circle cx="60" cy="370" r="90" fill="#D9A477"/>
+  <path d="M300 115 Q260 85 210 100 V185 Q260 170 300 200 Q340 170 390 185 V100 Q340 85 300 115 Z M300 115 V200" fill="none" stroke="#F7F0E7" stroke-width="6" stroke-linejoin="round"/>
+  <g fill="#F7F0E7" text-anchor="middle" font-family="Georgia, serif">
+    <text x="300" y="270" font-size="44" font-weight="bold">EDUCONNECT</text>
+    <text x="300" y="310" font-size="22">Plateforme éducative</text>
+  </g>
+</svg>

@@ -1,0 +1,11 @@
+.formulaire { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; width: min(100%, 36rem); }
+.formulaire input, .formulaire textarea {
+  padding: 0.8rem; border: none; border-radius: 0.5rem;
+  background: #F7F0E7; color: #49332B; font: inherit;
+}
+.formulaire [type='email'], .formulaire textarea, .formulaire button, .formulaire p { grid-column: 1 / -1; }
+.formulaire button {
+  padding: 0.8rem; border: none; border-radius: 0.5rem;
+  background: #49332B; color: #F7F0E7; font: inherit; cursor: pointer;
+}
+@media (max-width: 500px) { .formulaire { grid-template-columns: 1fr; } }
