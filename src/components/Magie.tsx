@@ -7,7 +7,7 @@ const noter = (s: () => Storage, cle: string, v: string) => { try { s().setItem(
 const logos: Record<string, string> = { HTML: 'html5', CSS: 'css3', JavaScript: 'javascript', TypeScript: 'typescript', React: 'react', PHP: 'php', Python: 'python', MySQL: 'mysql', Android: 'android', Kotlin: 'kotlin', Flutter: 'flutter' }
 
 export default function Magie() {
-  const [intro, setIntro] = useState(() => !calme() && !lire(() => sessionStorage, 'intro'))
+   const [intro, setIntro] = useState(() => !calme())
   const [sombre, setSombre] = useState(() => lire(() => localStorage, 'theme') === 'sombre')
   const [nav, setNav] = useState<Element | null>(null)
   const [photo, setPhoto] = useState<Element | null>(null)
@@ -19,11 +19,13 @@ export default function Magie() {
 
   useEffect(() => {
     if (!intro) return
-    const t = setTimeout(() => { noter(() => sessionStorage, 'intro', 'vue'); setIntro(false) }, 2700)
+    const t = setTimeout(() => setIntro(false), 2700)
     return () => clearTimeout(t)
   }, [intro])
 
   useEffect(() => {
+        history.replaceState(null, '', location.pathname)
+    window.scrollTo({ top: 0, behavior: 'instant' })
     setNav(document.querySelector('.navigation'))
     setPhoto(document.querySelector('.accueil-photo'))
 
